@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Frozen Treat Ice Cream Parlor</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6B9D;
+    --yellow: #FFD93D;
+    --mint: #6BCB77;
+    --blue: #4D96FF;
+    --orange: #FF9A3C;
+    --purple: #C77DFF;
+    --cream: #FFF8F0;
+    --dark: #2D2D2D;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: white;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.15);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--pink);
+    letter-spacing: 1px;
+  }
+  .logo span { color: var(--yellow); }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 3px;
+    background: var(--pink);
+    border-radius: 10px;
+    transition: width 0.3s;
+  }
+
+  nav ul li a:hover { color: var(--pink); }
+  nav ul li a:hover::after { width: 100%; }
+
+  .nav-btn {
+    background: var(--pink);
+    color: white !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 800 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    box-shadow: 0 4px 15px rgba(255,107,157,0.4);
+  }
+
+  .nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,107,157,0.5) !important;
+    color: white !important;
+  }
+
+  .nav-btn::after { display: none !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    padding-top: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fff0f7 0%, #fff8e7 50%, #f0fff4 100%);
+  }
+
+  .blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.25;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .blob-1 { width: 400px; height: 400px; background: var(--pink); top: -100px; right: -100px; animation-delay: 0s; }
+  .blob-2 { width: 300px; height: 300px; background: var(--yellow); bottom: -80px; left: -80px; animation-delay: 2s; }
+  .blob-3 { width: 200px; height: 200px; background: var(--mint); top: 50%; right: 20%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+  }
+
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    padding: 2rem;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 800;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  .hero-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title .line1 { color: var(--pink); }
+  .hero-title .line2 { color: var(--dark); }
+  .hero-title .line3 { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--pink);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(255,107,157,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255,107,157,0.55);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--pink);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border: 3px solid var(--pink);
+    transition: transform 0.2s, background 0.2s, color 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-3px);
+    background: var(--pink);
+    color: white;
+  }
+
+  .hero-emojis {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--dark);
+    color: white;
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--yellow);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0.8;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 800;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: #666;
+    font-weight: 600;
+    max-width: 550px;
+    line-height: 1.6;
+  }
+
+  /* MENU */
+  #menu {
+    background: white;
+  }
+
+  .menu-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .flavors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .flavor-card {
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .flavor-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  .flavor-card.pink-card { background: linear-gradient(135deg, #FFE4EF, #FFC8DC); }
+  .flavor-card.mint-card { background: linear-gradient(135deg, #DFFFEA, #B8F5C8); }
+  .flavor-card.blue-card { background: linear-gradient(135deg, #E0EDFF, #BEDAFF); }
+  .flavor-card.purple-card { background: linear-gradient(135deg, #F0E0FF, #DDB8FF); }
+  .flavor-card.yellow-card { background: linear-gradient(135deg, #FFF8D6, #FFE99A); }
+  .flavor-card.orange-card { background: linear-gradient(135deg, #FFE8D5, #FFCAA0); }
+
+  .flavor-emoji { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+
+  .flavor-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+  }
+
+  .flavor-desc {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 1.2rem;
+  }
+
+  .flavor-price {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--pink);
+  }
+
+  .size-chips {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-top: 0.8rem;
+  }
+
+  .size-chip {
+    background: rgba(255,255,255,0.7);
+    border-radius: 50px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #555;
+  }
+
+  /* ABOUT */
+  #about {
+    background: linear-gradient(135deg, #FFF0F7 0%, #FFF8E7 100%);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .about-box {
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--dark);
+    transition: transform 0.3s;
+  }
+
+  .about-box:hover { transform: scale(1.05); }
+  .about-box:nth-child(1) { background: var(--pink); color: white; }
+  .about-box:nth-child(2) { background: var(--yellow); margin-top: 2rem; }
+  .about-box:nth-child(3) { background: var(--mint); margin-top: -2rem; }
+  .about-box:nth-child(4) { background: var(--blue); color: white; }
+
+  .about-box-emoji { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+  .about-text { }
+
+  .about-text p {
+    font-size: 1.05rem;
+    color: #555;
+    font-weight: 600;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .values-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .values-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .values-list li span.icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ORDER */
+  #order {
+    background: white;
+  }
+
+  .order-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .order-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .order-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .order-option {
+    border: 3px solid #eee;
+    border-radius: 20px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .order-option:hover, .order-option.active {
+    border-color: var(--pink);
+    background: #FFF0F7;
+    transform: translateX(6px);
+  }
+
+  .order-option-icon {
+    font-size: 2rem;
+    width: 56px; height: 56px;
+    background: var(--cream);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .order-option-text h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .order-option-text p {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 600;
+  }
+
+  .order-form-box {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .order-form-box h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #E8E8E8;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+    color: var(--dark);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--pink);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255,107,157,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255,107,157,0.55);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: linear-gradient(135deg, #F0FCFF 0%, #EDF5FF 100%);
+  }
+
+  .contact-header { text-align: center; margin-bottom: 3rem; }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s;
+  }
+
+  .contact-card:hover { transform: translateY(-5px); }
+
+  .contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .contact-card h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-card p {
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .map-placeholder {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #E8F5FF, #F0E8FF);
+    position: relative;
+  }
+
+  .map-content {
+    text-align: center;
+    z-index: 2;
+  }
+
+  .map-content p {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--dark);
+    margin-top: 0.5rem;
+  }
+
+  .map-content span { font-size: 0.9rem; color: #888; font-weight: 600; font-family: 'Nunito', sans-serif; }
+
+  .map-dot {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    opacity: 0.2;
+  }
+
+  .map-dot:nth-child(1) { background: var(--pink); top: 30px; left: 80px; width: 60px; height: 60px; }
+  .map-dot:nth-child(2) { background: var(--blue); bottom: 40px; right: 100px; width: 80px; height: 80px; }
+  .map-dot:nth-child(3) { background: var(--mint); top: 60%; left: 30%; width: 40px; height: 40px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: white;
+    padding: 3rem 5% 2rem;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand .logo { display: block; margin-bottom: 0.6rem; }
+  .footer-brand p { font-size: 0.9rem; color: rgba(255,255,255,0.6); font-weight: 600; max-width: 230px; line-height: 1.6; }
+
+  .footer-links h5 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-links ul li a { color: rgba(255,255,255,0.7); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-links ul li a:hover { color: var(--pink); }
+
+  .footer-social h5 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+
+  .social-icons { display: flex; gap: 0.8rem; }
+
+  .social-icon {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+
+  .social-icon:hover { border-color: var(--pink); background: var(--pink); }
+
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 600;
+  }
+
+  .footer-bottom span { color: var(--pink); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--dark);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.4s;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .about-grid, .order-grid { grid-template-columns: 1fr; }
+    .about-visual { margin-bottom: 2rem; }
+    .hero-emojis { font-size: 3rem; }
+    .stats-strip { gap: 2rem; }
+    .footer-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">The Frozen <span>Treat</span></div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#order" class="nav-btn">Order Now 🍦</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">✨ HANDCRAFTED DAILY</div>
+    <div class="hero-emojis">🍦🍨🍧</div>
+    <h1 class="hero-title">
+      <span class="line1">The</span><br>
+      <span class="line2">Frozen</span><br>
+      <span class="line3">Treat</span>
+    </h1>
+    <p class="hero-sub">Where every scoop is a tiny celebration. Made with love, served with joy — your favorite neighborhood ice cream shop!</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">🍦 See Our Flavors</a>
+      <a href="#order" class="btn-secondary">Order Pickup</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div class="section-tag">🍦 OUR MENU</div>
+    <h2 class="section-title">Fan-Favorite Flavors</h2>
+    <p class="section-sub">From timeless classics to adventurous creations — there's a perfect scoop for everyone!</p>
+  </div>
+
+  <div class="flavors-grid">
+
+    <div class="flavor-card orange-card">
+      <span class="flavor-emoji">🍫</span>
+      <div class="flavor-name">Chocolate</div>
+      <div class="flavor-desc">Rich, velvety dark chocolate ice cream with a deep fudge swirl — a timeless classic.</div>
+      <div class="flavor-price">1 Scoop — Rs. 350</div>
+      <div class="size-chips">
+        <span class="size-chip">1 Scoop — Rs. 350</span>
+        <span class="size-chip">2 Scoops — Rs. 450</span>
+      </div>
+    </div>
+
+    <div class="flavor-card pink-card">
+      <span class="flavor-emoji">🍓</span>
+      <div class="flavor-name">Strawberry</div>
+      <div class="flavor-desc">Fresh, juicy strawberries blended into a creamy, velvety swirl of pure delight.</div>
+      <div class="flavor-price">1 Scoop — Rs. 350</div>
+      <div class="size-chips">
+        <span class="size-chip">1 Scoop — Rs. 350</span>
+        <span class="size-chip">2 Scoops — Rs. 450</span>
+      </div>
+    </div>
+
+    <div class="flavor-card yellow-card">
+      <span class="flavor-emoji">🥭</span>
+      <div class="flavor-name">Mango</div>
+      <div class="flavor-desc">Sweet, tropical Chaunsa mango flavor that brings the taste of Pakistani summers alive.</div>
+      <div class="flavor-price">1 Scoop — Rs. 350</div>
+      <div class="size-chips">
+        <span class="size-chip">1 Scoop — Rs. 350</span>
+        <span class="size-chip">2 Scoops — Rs. 450</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-box">
+        <span class="about-box-emoji">🧁</span>
+        Handcrafted Fresh Daily
+      </div>
+      <div class="about-box">
+        <span class="about-box-emoji">🥛</span>
+        Local Dairy Farms
+      </div>
+      <div class="about-box">
+        <span class="about-box-emoji">🌿</span>
+        Natural Ingredients
+      </div>
+      <div class="about-box">
+        <span class="about-box-emoji">💛</span>
+        Family Owned Since 2012
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-tag">💛 OUR STORY</div>
+      <h2 class="section-title">Made With Heart,<br>Scooped With Joy</h2>
+      <p>It all started in 2012 with a simple dream: to bring the joy of incredible, handcrafted ice cream to our neighborhood. Three generations of family recipes, locally sourced dairy, and a whole lot of love go into every single scoop.</p>
+      <p>We believe ice cream isn't just a dessert — it's a moment. A celebration, a comfort, a reason to smile. And we take that seriously (well, not too seriously 😄).</p>
+      <ul class="values-list">
+        <li><span class="icon">✓</span> All-natural, no artificial colors or flavors</li>
+        <li><span class="icon">✓</span> Dairy sourced from local family farms</li>
+        <li><span class="icon">✓</span> Vegan & dairy-free options available</li>
+        <li><span class="icon">✓</span> New seasonal flavors every month</li>
+      </ul>
+      <a href="#menu" class="btn-primary">Explore All Flavors 🍦</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="order-header">
+    <div class="section-tag">🛒 ORDER ONLINE</div>
+    <h2 class="section-title">Ready to Scoop?</h2>
+    <p class="section-sub">Place your order ahead and skip the line! We'll have it fresh and ready for you.</p>
+  </div>
+
+  <div class="order-grid">
+    <div>
+      <div class="order-options">
+        <div class="order-option active" onclick="selectOption(this)">
+          <div class="order-option-icon">🏃</div>
+          <div class="order-option-text">
+            <h4>In-Store Pickup</h4>
+            <p>Ready in 10–15 minutes</p>
+          </div>
+        </div>
+        <div class="order-option" onclick="selectOption(this)">
+          <div class="order-option-icon">🛵</div>
+          <div class="order-option-text">
+            <h4>Home Delivery</h4>
+            <p>Delivered to your door in 30–45 minutes</p>
+          </div>
+        </div>
+        <div class="order-option" style="opacity:0.4; cursor:not-allowed; pointer-events:none;">
+          <div class="order-option-icon">🎉</div>
+          <div class="order-option-text">
+            <h4>Party Catering <span style="font-size:0.75rem; background:#ddd; padding:2px 8px; border-radius:50px; font-weight:700; color:#888; margin-left:6px;">Coming Soon</span></h4>
+            <p>Currently unavailable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form-box">
+      <h3>Place Your Order 🍦</h3>
+      <div class="form-group">
+        <label>YOUR NAME</label>
+        <input type="text" placeholder="e.g. Jamie Smith">
+      </div>
+      <div class="form-group">
+        <label>PHONE NUMBER</label>
+        <input type="tel" placeholder="03XX-XXXXXXX e.g. 0314-2392502">
+      </div>
+      <div class="form-group">
+        <label>PICK YOUR FLAVOR</label>
+        <select>
+          <option>🍫 Chocolate</option>
+          <option>🍓 Strawberry</option>
+          <option>🥭 Mango</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>SIZE</label>
+        <select>
+          <option>1 Scoop — Rs. 350</option>
+          <option>2 Scoops — Rs. 450</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>SPECIAL REQUESTS</label>
+        <textarea placeholder="Extra sprinkles? A specific topping? Let us know! 🎉"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitOrder()">Place My Order 🍦</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-header">
+    <div class="section-tag">📍 FIND US</div>
+    <h2 class="section-title">Come Say Hello!</h2>
+    <p class="section-sub">We'd love to see you! Swing by the parlor any day of the week.</p>
+  </div>
+
+  <div class="contact-cards">
+    <div class="contact-card">
+      <span class="contact-icon">📍</span>
+      <h4>Our Location</h4>
+      <p>Aone City, Quetta<br>Balochistan, Pakistan</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">⏰</span>
+      <h4>Hours</h4>
+      <p>Mon–Fri: 11am – 9pm<br>Sat–Sun: 10am – 10pm</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📞</span>
+      <h4>Phone</h4>
+      <p>0314-2392502<br>Call or text anytime!</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📧</span>
+      <h4>Email</h4>
+      <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="553d3039393a1526363a3a2526343b3126383c3930267b363a38">[email&#160;protected]</a><br>We reply within 24hrs!</p>
+    </div>
+  </div>
+
+  <div class="map-placeholder">
+    <div class="map-dot"></div>
+    <div class="map-dot"></div>
+    <div class="map-dot"></div>
+    <div class="map-content">
+      <div style="font-size:3rem">📍</div>
+      <p>Aone City, Quetta, Balochistan</p>
+      <span>Click to open in Google Maps</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">The Frozen <span>Treat</span></div>
+      <p>Your neighborhood ice cream parlor since 2012. Making people smile one scoop at a time. 🍦</p>
+    </div>
+
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#order">Order Online</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h5>Follow Us</h5>
+      <div class="social-icons">
+        <div class="social-icon">📘</div>
+        <div class="social-icon">📸</div>
+        <div class="social-icon">🐦</div>
+        <div class="social-icon">🎵</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2024 The Frozen Treat Ice Cream Parlor · Made with <span>❤️</span> and lots of ice cream
+  </div>
+</footer>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">🍦 Order placed! We'll see you soon!</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function selectOption(el) {
+    document.querySelectorAll('.order-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function submitOrder() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    
